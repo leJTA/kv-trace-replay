@@ -43,18 +43,18 @@ namespace KV_trace {
 			// clang-format off
 			desc.add_options()
 				("help", "print this help message")
-				("trace-file,f", po::value<std::string>()->required(), "trace file")
-				("data-file,d", po::value<std::string>()->required(), "data source file")
-				("host,h", po::value<std::string>()->default_value("localhost"), "host address")
-				("port,p", po::value<int>()->default_value(9000), "host port")
+				("trace-file,f", po::value<std::string>(&trace_file)->required(), "trace file")
+				("data-file,d", po::value<std::string>(&data_file)->required(), "data source file")
+				("host,h", po::value<std::string>(&host)->default_value("localhost"), "host address")
+				("port,p", po::value<int>(&port)->default_value(9000), "host port")
 				("protocol,x", po::value<Protocol>(&protocol)->default_value(Protocol::http),
 					"request protocol: http, tcp or console")
 				("ignore-timing,i", po::bool_switch(&ignore_timing),
 					"replay trace requests without respecting their timestamps")
 				("max-requests,N", po::value<int64_t>(&max_requests)->default_value(-1), 
 					"maximum number of trace requests to replay (-1 for all requests)")
-				("threads,t", po::value<int>()->default_value(4), "number of sender threads")
-				("buffer-size,b", po::value<size_t>()->default_value(4096), 
+				("threads,t", po::value<int>(&nthreads)->default_value(4), "number of sender threads")
+				("buffer-size,b", po::value<size_t>(&buffer_size)->default_value(4096), 
 					"size of the request buffer")
 				("output-csv,o", po::value<std::string>(), 
 					"export the statistics to the given csv file")
@@ -74,12 +74,6 @@ namespace KV_trace {
 
 			po::notify(vm);
 
-			trace_file = vm["trace-file"].as<std::string>();
-			data_file = vm["data-file"].as<std::string>();
-			host = vm["host"].as<std::string>();
-			port = vm["port"].as<int>();
-			nthreads = vm["threads"].as<int>();
-			buffer_size = vm["buffer-size"].as<size_t>();
 			if (vm.count("output-csv")) {
 				output_csv = vm["output-csv"].as<std::string>();
 			}
