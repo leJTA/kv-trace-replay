@@ -2,6 +2,7 @@
 #define __TRACE_PRODUCER_HPP__
 
 #include <string>
+#include <fstream>
 
 #include "request.hpp"
 #include "system_error"
