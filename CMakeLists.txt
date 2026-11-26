@@ -9,13 +9,13 @@ include(FetchContent)
 FetchContent_Declare(
    httplib
    GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
-   GIT_TAG v0.58.0
+   GIT_TAG v0.67.0
 )
 FetchContent_MakeAvailable(httplib)
 FetchContent_Declare(
    hdr_histogram
    GIT_REPOSITORY https://github.com/HdrHistogram/HdrHistogram_c.git
-   GIT_TAG 0.11.10
+   GIT_TAG 0.12.1
 )
 FetchContent_MakeAvailable(hdr_histogram)
 
