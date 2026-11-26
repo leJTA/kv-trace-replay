@@ -16,7 +16,7 @@ constexpr size_t default_size = 1 * 1024; // 1KB
 
 namespace KV_trace {
 	struct Config {
-		std::string data_file;
+		std::vector<std::string> data_files;
 		std::string trace_file;
 		std::string db_path;
 		uint threads;
@@ -35,16 +35,16 @@ namespace KV_trace {
 		// clang-format off
         desc.add_options()
             ("help,h","print this help message")
-            ("data-file,d", po::value<std::string>(&config.data_file)->required(),
-                "data source file")
-            ("trace-file,f", po::value<std::string>(&config.trace_file)->required(), "trace file")
-            ("db-path,b", po::value<std::string>(&config.db_path)->required(),
+            ("data-files,d", po::value(&config.data_files)->required()->multitoken(),
+                "data source files")
+            ("trace-file,f", po::value(&config.trace_file)->required(), "trace file")
+            ("db-path,b", po::value(&config.db_path)->required(),
                 "RocksDB database path")
-			("threads,t", po::value<unsigned int>(&config.threads)->default_value(4),
+			("threads,t", po::value(&config.threads)->default_value(4),
             	"number of writer threads")
-			("max-requests,N", po::value<int64_t>(&config.max_requests)->default_value(-1),
+			("max-requests,N", po::value(&config.max_requests)->default_value(-1),
 				"maximum number of trace requests to process (-1 for all requests)")
-			("value-size,S", po::value<int64_t>(&config.value_size)->default_value(-1),
+			("value-size,S", po::value(&config.value_size)->default_value(-1),
 				"use a fixed value size in bytes for all objects (-1 to use sizes from trace)")
 			("dry-run,n", po::bool_switch(&config.dry_run),
 				"perform a trial run without writing to the database")
@@ -76,7 +76,11 @@ int main(int argc, char* argv[])
 	const auto config = KV_trace::parse_command_line(argc, argv);
 
 	std::println();
-	std::println("Data file : {}", config.data_file);
+	std::print("Data files:");
+	std::for_each(config.data_files.begin(), config.data_files.end(), [](const std::string& s){
+		std::print(" {}", s);
+	});
+	std::println();
 	std::println("Trace file: {}", config.trace_file);
 	std::println("DB path   : {}", config.db_path);
 	std::println("Dry run   : {}", config.dry_run ? "yes" : "no");
@@ -88,11 +92,15 @@ int main(int argc, char* argv[])
 		return EXIT_FAILURE;
 	}
 
-	// Load the data source
-	KV_trace::Data_source data_source{max_value_size};
-	if (const auto ec = data_source.load(config.data_file)) {
-		std::println("{}", ec.message());
-		return EXIT_FAILURE;
+	// Load the data files
+	std::vector<KV_trace::Data_source> data_sources{};
+	for (const std::string& dfile : config.data_files) {
+		KV_trace::Data_source dsource{max_value_size};
+		if (const auto ec = dsource.load(dfile)) {
+			std::println("{}", ec.message());
+			return EXIT_FAILURE;
+		}
+		data_sources.push_back(std::move(dsource));
 	}
 
 	// Open RocksDB
@@ -116,6 +124,8 @@ int main(int argc, char* argv[])
 	KV_trace::Request request;
 	std::uint64_t inserted = 0;
 	std::uint64_t total_size = 0;
+	int source_count = data_sources.size();
+	int source_id = 0;
 	while (std::getline(trace, line) &&
 		   (config.max_requests < 0 || count++ < config.max_requests)) {
 		if (line.empty())
@@ -134,7 +144,7 @@ int main(int argc, char* argv[])
 
 		key.assign(request.key, request.key_size);
 		key_set.insert(key);
-		const rocksdb::Slice value{data_source.data(), request.value_size};
+		const rocksdb::Slice value{data_sources[source_id].data(), request.value_size};
 
 		if (!config.dry_run) {
 			status = db->Put(rocksdb::WriteOptions{}, key, value);
@@ -148,6 +158,8 @@ int main(int argc, char* argv[])
 		if (config.verbose) {
 			std::println("key = '{}' size = {}", key, request.value_size);
 		}
+
+		if (++source_id == source_count) source_id = 0; // round-robin incrementation
 
 		++inserted;
 		total_size += request.value_size;
