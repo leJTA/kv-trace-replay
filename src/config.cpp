@@ -43,18 +43,18 @@ namespace KV_trace {
 			// clang-format off
 			desc.add_options()
 				("help", "print this help message")
-				("trace-file,f", po::value<std::string>(&trace_file)->required(), "trace file")
-				("data-file,d", po::value<std::string>(&data_file)->required(), "data source file")
-				("host,h", po::value<std::string>(&host)->default_value("localhost"), "host address")
-				("port,p", po::value<int>(&port)->default_value(9000), "host port")
-				("protocol,x", po::value<Protocol>(&protocol)->default_value(Protocol::http),
+				("trace-file,f", po::value(&trace_file)->required(), "trace file")
+				("data-file,d", po::value(&data_file)->required(), "data source file")
+				("host,h", po::value(&host)->default_value("localhost"), "host address")
+				("port,p", po::value(&port)->default_value(9000), "host port")
+				("protocol,x", po::value(&protocol)->default_value(Protocol::http),
 					"request protocol: http, tcp or console")
 				("ignore-timing,i", po::bool_switch(&ignore_timing),
 					"replay trace requests without respecting their timestamps")
-				("max-requests,N", po::value<int64_t>(&max_requests)->default_value(-1), 
+				("max-requests,N", po::value(&max_requests)->default_value(-1), 
 					"maximum number of trace requests to replay (-1 for all requests)")
-				("threads,t", po::value<int>(&nthreads)->default_value(4), "number of sender threads")
-				("buffer-size,b", po::value<size_t>(&buffer_size)->default_value(4096), 
+				("threads,t", po::value(&nthreads)->default_value(4), "number of sender threads")
+				("buffer-size,b", po::value(&buffer_size)->default_value(4096), 
 					"size of the request buffer")
 				("output-csv,o", po::value<std::string>(), 
 					"export the statistics to the given csv file")
