@@ -36,7 +36,7 @@ namespace KV_trace {
         desc.add_options()
             ("help,h","print this help message")
             ("data-files,d", po::value(&config.data_files)->required()->multitoken(),
-                "data source files")
+                "data source files (round-robin iteration)")
             ("trace-file,f", po::value(&config.trace_file)->required(), "trace file")
             ("db-path,b", po::value(&config.db_path)->required(),
                 "RocksDB database path")

@@ -18,7 +18,7 @@ Trace replay usage :
 Command line options:
   --help                           print this help message
   -f [ --trace-file ] arg          trace file
-  -d [ --data-file ] arg           data source file
+  -d [ --data-files ] arg          data source files (round-robin iteration)
   -h [ --host ] arg (=localhost)   host address
   -p [ --port ] arg (=9000)        host port
   -x [ --protocol ] arg (=http)    request protocol: http, tcp or console
