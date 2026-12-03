@@ -18,7 +18,7 @@ Trace replay usage :
 Command line options:
   --help                           print this help message
   -f [ --trace-file ] arg          trace file
-  -d [ --data-files ] arg          data source files (round-robin iteration)
+  -d [ --data-file ] arg           data source file
   -h [ --host ] arg (=localhost)   host address
   -p [ --port ] arg (=9000)        host port
   -x [ --protocol ] arg (=http)    request protocol: http, tcp or console
@@ -54,7 +54,7 @@ DB preload usage :
 
 Command line options:
   -h [ --help ]                   print this help message
-  -d [ --data-file ] arg          data source file
+  -d [ --data-files ] arg         data source files (round-robin iteration)
   -f [ --trace-file ] arg         trace file
   -b [ --db-path ] arg            RocksDB database path
   -t [ --threads ] arg (=4)       number of writer threads
