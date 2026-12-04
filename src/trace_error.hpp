@@ -1,7 +1,6 @@
 #ifndef __TRACE_ERROR_HPP__
 #define __TRACE_ERROR_HPP__
 
-#include <cassert>
 #include <expected>
 #include <string>
 #include <system_error>
