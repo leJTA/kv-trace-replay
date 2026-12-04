@@ -1,6 +1,5 @@
 #include <fstream>
 #include <print>
-#include <string_view>
 
 #include "trace_player.hpp"
 
@@ -11,6 +10,7 @@ int main(int argc, char* argv[])
 
 	if (config.error) {
 		std::println(stderr, "{}", config.error_msg);
+		std::println("Try '{} --help' for more information", argv[0]);
 		return EXIT_FAILURE;
 	}
 
@@ -23,7 +23,7 @@ int main(int argc, char* argv[])
 	std::println("Trace file path     : {}", config.trace_file);
 	std::println("Data file path      : {}", config.data_file);
 	std::println("Host & port         : {}:{}", config.host, config.port);
-	// std::println("Protocol            : {}", config.protocol);
+	std::cout << "Protocol            : " << config.protocol << "\n";
 	std::println("Threads             : {}", config.nthreads);
 	std::println("Request Buffer size : {}", config.buffer_size);
 	std::println("-----------------------------------------------------------------");
