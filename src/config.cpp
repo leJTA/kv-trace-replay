@@ -12,27 +12,13 @@ namespace KV_trace {
 		if (token == "http")
 			protocol = Protocol::http;
 		else if (token == "tcp")
-			protocol = KV_trace::Protocol::tcp;
+			protocol = Protocol::tcp;
 		else if (token == "console")
 			protocol = Protocol::console;
 		else
 			is.setstate(std::ios_base::failbit);
 
 		return is;
-	}
-
-	std::ostream& operator<<(std::ostream& os, Protocol protocol)
-	{
-		switch (protocol) {
-		case Protocol::http:
-			return os << "http";
-		case Protocol::tcp:
-			return os << "tcp";
-		case Protocol::console:
-			return os << "console";
-		}
-
-		return os;
 	}
 
 	void Config::parse_command_line(int argc, const char* const argv[])

@@ -21,6 +21,20 @@ namespace KV_trace {
 		console
 	};
 
+	inline std::ostream& operator<<(std::ostream& os, Protocol protocol)
+	{
+		switch (protocol) {
+		case Protocol::http:
+			return os << "http";
+		case Protocol::tcp:
+			return os << "tcp";
+		case Protocol::console:
+			return os << "console";
+		}
+
+		return os;
+	}
+
 	class Sender_pool {
 	public:
 		Sender_pool(int pool_size, const std::string& host, int port, Protocol protocol,
