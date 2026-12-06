@@ -3,18 +3,6 @@
 #include "trace_error.hpp"
 
 namespace KV_trace {
-	std::ostream& operator<<(std::ostream& os, Trace_format format)
-	{
-		switch (format) {
-		case Trace_format::twitter:
-			return os << "twitter";
-		case Trace_format::oracle_general:
-			return os << "oracleGeneral";
-		}
-
-		return os;
-	}
-
 	Trace_producer::Trace_producer(const std::string& trace_file, Trace_format format,
 								   int64_t limit)
 		: _trace_file{trace_file}, _format{format}, _request_buffer{nullptr}, _max_count{limit}

@@ -8,12 +8,6 @@
 #include "system_error"
 
 namespace KV_trace {
-	enum class Trace_format {
-		twitter,
-		oracle_general
-	};
-	std::ostream& operator<<(std::ostream& os, Trace_format format);
-
 	class Trace_producer {
 	public:
 		explicit Trace_producer(const std::string& trace_file, Trace_format format, int64_t limit);

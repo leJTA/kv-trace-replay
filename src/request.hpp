@@ -14,10 +14,16 @@ namespace KV_trace {
 		op_unsupported
 	};
 
+	enum class Trace_format {
+		twitter,
+		oracle_general
+	};
+	std::ostream& operator<<(std::ostream& os, Trace_format format);
+	std::istream& operator>>(std::istream& is, Trace_format& format);
+
 	using Oracle_general_record = std::array<std::byte, 24>;
 
 	constexpr uint8_t max_key_size = 128;
-
 	struct Request {
 		uint32_t timestamp;
 		Operation operation;
