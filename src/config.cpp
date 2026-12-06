@@ -55,7 +55,7 @@ namespace KV_trace {
 				("ignore-timing,i", po::bool_switch(&ignore_timing),
 					"replay trace requests without respecting their timestamps")
 				("max-requests,N", po::value(&max_requests)->default_value(-1), 
-					"maximum number of trace requests to replay (-1 -1 to replay all requests)")
+					"maximum number of trace requests to replay (-1 to replay all requests)")
 				("threads,t", po::value(&nthreads)->default_value(4), "number of sender threads")
 				("buffer-size,b", po::value(&buffer_size)->default_value(4096), 
 					"size of the request buffer")
