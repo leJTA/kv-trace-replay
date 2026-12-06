@@ -77,9 +77,8 @@ int main(int argc, char* argv[])
 
 	std::println();
 	std::print("Data files:");
-	std::for_each(config.data_files.begin(), config.data_files.end(), [](const std::string& s){
-		std::print(" {}", s);
-	});
+	std::for_each(config.data_files.begin(), config.data_files.end(),
+				  [](const std::string& s) { std::print(" {}", s); });
 	std::println();
 	std::println("Trace file: {}", config.trace_file);
 	std::println("DB path   : {}", config.db_path);
@@ -131,7 +130,7 @@ int main(int argc, char* argv[])
 		if (line.empty())
 			continue;
 
-		request = KV_trace::request_from_csv_line(line);
+		request = KV_trace::Request::read_twitter_record(line);
 		if (request.operation != KV_trace::Operation::op_get || key_set.contains(request.key))
 			continue;
 
@@ -159,7 +158,8 @@ int main(int argc, char* argv[])
 			std::println("key = '{}' size = {}", key, request.value_size);
 		}
 
-		if (++source_id == source_count) source_id = 0; // round-robin incrementation
+		if (++source_id == source_count)
+			source_id = 0; // round-robin incrementation
 
 		++inserted;
 		total_size += request.value_size;

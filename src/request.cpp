@@ -23,10 +23,10 @@ namespace KV_trace {
 		}
 	}
 
-	Request request_from_csv_line(std::string_view line)
+	Request Request::read_twitter_record(std::string_view record)
 	{
 		std::vector<std::string> fields =
-			line | std::views::split(',') | std::ranges::to<std::vector<std::string>>();
+			record | std::views::split(',') | std::ranges::to<std::vector<std::string>>();
 
 		// Twitter Twemcache format
 		// - fields[0] timestamp in sec
@@ -47,6 +47,19 @@ namespace KV_trace {
 		std::from_chars(fields[4].data(), fields[4].data() + fields[4].size(), req.client_id);
 		req.operation = _op_from_str(fields[5].c_str());
 		std::from_chars(fields[6].data(), fields[6].data() + fields[6].size(), req.ttl);
+
+		return req;
+	}
+
+	Request Request::read_oracle_general_record(Oracle_general_record record)
+	{
+		Request req;
+
+		req.timestamp = record.timestamp;
+		req.operation = Operation::op_get;
+		req.value_size = record.obj_size;
+		req.ttl = 0;
+		std::to_chars(req.key, req.key + max_key_size, record.obj_id);
 
 		return req;
 	}

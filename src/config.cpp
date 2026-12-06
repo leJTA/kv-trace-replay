@@ -21,6 +21,21 @@ namespace KV_trace {
 		return is;
 	}
 
+	std::istream& operator>>(std::istream& is, Trace_format& format)
+	{
+		std::string token;
+		is >> token;
+
+		if (token == "twitter")
+			format = Trace_format::twitter;
+		else if (token == "oracleGeneral")
+			format = Trace_format::oracle_general;
+		else
+			is.setstate(std::ios_base::failbit);
+
+		return is;
+	}
+
 	void Config::parse_command_line(int argc, const char* const argv[])
 	{
 		namespace po = boost::program_options;
@@ -30,6 +45,8 @@ namespace KV_trace {
 			desc.add_options()
 				("help", "print this help message")
 				("trace-file,f", po::value(&trace_file)->required(), "trace file")
+				("format", po::value(&trace_format)->default_value(Trace_format::twitter),
+					"trace format: twitter or oracleGeneral")
 				("data-file,d", po::value(&data_file)->required(), "data source file")
 				("host,h", po::value(&host)->default_value("localhost"), "host address")
 				("port,p", po::value(&port)->default_value(9000), "host port")
@@ -38,7 +55,7 @@ namespace KV_trace {
 				("ignore-timing,i", po::bool_switch(&ignore_timing),
 					"replay trace requests without respecting their timestamps")
 				("max-requests,N", po::value(&max_requests)->default_value(-1), 
-					"maximum number of trace requests to replay (-1 for all requests)")
+					"maximum number of trace requests to replay (-1 -1 to replay all requests)")
 				("threads,t", po::value(&nthreads)->default_value(4), "number of sender threads")
 				("buffer-size,b", po::value(&buffer_size)->default_value(4096), 
 					"size of the request buffer")

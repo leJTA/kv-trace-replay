@@ -4,6 +4,7 @@
 #include <string>
 
 #include "sender_pool.hpp"
+#include "trace_producer.hpp"
 
 namespace KV_trace {
 	struct Config {
@@ -14,6 +15,7 @@ namespace KV_trace {
 		std::string error_msg;
 		std::string help_msg;
 		std::string trace_file;
+		Trace_format trace_format;
 		std::string data_file;
 		bool ignore_timing = false;
 		int64_t max_requests;

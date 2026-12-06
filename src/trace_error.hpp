@@ -12,7 +12,8 @@ namespace KV_trace {
 		data_file_open_failed,
 		data_file_too_small,
 		csv_file_open_failed,
-		cdf_file_open_failed
+		cdf_file_open_failed,
+		invalid_trace_format,
 	};
 
 	struct Trace_error_category : std::error_category {
@@ -30,6 +31,8 @@ namespace KV_trace {
 				return "unable to open csv output file";
 			case Trace_error::cdf_file_open_failed:
 				return "unable to open cdf output file";
+			case Trace_error::invalid_trace_format:
+				return "invalid trace format";
 			default:
 				return "unknown error";
 			}
