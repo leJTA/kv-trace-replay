@@ -21,21 +21,6 @@ namespace KV_trace {
 		return is;
 	}
 
-	std::istream& operator>>(std::istream& is, Trace_format& format)
-	{
-		std::string token;
-		is >> token;
-
-		if (token == "twitter")
-			format = Trace_format::twitter;
-		else if (token == "oracleGeneral")
-			format = Trace_format::oracle_general;
-		else
-			is.setstate(std::ios_base::failbit);
-
-		return is;
-	}
-
 	void Config::parse_command_line(int argc, const char* const argv[])
 	{
 		namespace po = boost::program_options;

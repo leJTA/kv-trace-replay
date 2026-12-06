@@ -2,6 +2,7 @@
 
 #include <charconv>
 #include <cstring>
+#include <iostream>
 #include <ranges>
 #include <string_view>
 #include <vector>
@@ -21,6 +22,33 @@ namespace KV_trace {
 		else {
 			return Operation::op_unsupported;
 		}
+	}
+
+	std::ostream& operator<<(std::ostream& os, const Trace_format& format)
+	{
+		switch (format) {
+		case Trace_format::twitter:
+			return os << "twitter";
+		case Trace_format::oracle_general:
+			return os << "oracleGeneral";
+		}
+
+		return os;
+	}
+
+	std::istream& operator>>(std::istream& is, Trace_format& format)
+	{
+		std::string token;
+		is >> token;
+
+		if (token == "twitter")
+			format = Trace_format::twitter;
+		else if (token == "oracleGeneral")
+			format = Trace_format::oracle_general;
+		else
+			is.setstate(std::ios_base::failbit);
+
+		return is;
 	}
 
 	Request Request::read_twitter_record(std::string_view record)
@@ -69,6 +97,7 @@ namespace KV_trace {
 		req.operation = Operation::op_get;
 		std::memcpy(&req.value_size, record.data() + 12, 4);
 		// ignore next_access_vtime
+		req.key_size = strlen(req.key);
 		req.ttl = 0;
 
 		return req;

@@ -18,6 +18,7 @@ namespace KV_trace {
 	struct Config {
 		std::vector<std::string> data_files;
 		std::string trace_file;
+		Trace_format trace_format;
 		std::string db_path;
 		uint threads;
 		int64_t max_requests;
@@ -38,6 +39,8 @@ namespace KV_trace {
             ("data-files,d", po::value(&config.data_files)->required()->multitoken(),
                 "data source files (round-robin iteration)")
             ("trace-file,f", po::value(&config.trace_file)->required(), "trace file")
+			("format", po::value(&config.trace_format)->default_value(Trace_format::twitter),
+				"trace format: twitter or oracleGeneral")
             ("db-path,b", po::value(&config.db_path)->required(),
                 "RocksDB database path")
 			("threads,t", po::value(&config.threads)->default_value(4),
@@ -117,7 +120,6 @@ int main(int argc, char* argv[])
 	}
 
 	std::unordered_set<std::string> key_set;
-	std::string line;
 	std::string key;
 	int64_t count = 0;
 	KV_trace::Request request;
@@ -125,12 +127,23 @@ int main(int argc, char* argv[])
 	std::uint64_t total_size = 0;
 	int source_count = data_sources.size();
 	int source_id = 0;
-	while (std::getline(trace, line) &&
-		   (config.max_requests < 0 || count++ < config.max_requests)) {
-		if (line.empty())
-			continue;
 
-		request = KV_trace::Request::read_twitter_record(line);
+	while (!trace.eof() && (config.max_requests < 0 || count++ < config.max_requests)) {
+		if (config.trace_format == KV_trace::Trace_format::twitter) {
+			std::string record;
+			std::getline(trace, record);
+			request = KV_trace::Request::read_twitter_record(record);
+		}
+		else if (config.trace_format == KV_trace::Trace_format::oracle_general) {
+			KV_trace::Oracle_general_record record;
+			trace.read(reinterpret_cast<char*>(record.data()), record.size());
+			request = KV_trace::Request::read_oracle_general_record(record);
+		}
+		else {
+			std::println(stderr, "Format error");
+			return EXIT_FAILURE;
+		}
+
 		if (request.operation != KV_trace::Operation::op_get || key_set.contains(request.key))
 			continue;
 

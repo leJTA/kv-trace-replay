@@ -18,7 +18,7 @@ namespace KV_trace {
 		twitter,
 		oracle_general
 	};
-	std::ostream& operator<<(std::ostream& os, Trace_format format);
+	std::ostream& operator<<(std::ostream& os, const Trace_format& format);
 	std::istream& operator>>(std::istream& is, Trace_format& format);
 
 	using Oracle_general_record = std::array<std::byte, 24>;
