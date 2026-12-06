@@ -36,6 +36,7 @@ set(TRACE_REPLAY_SRCS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_replay.m.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/config.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/request.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_producer.cpp
 )
 set(TRACE_REPLAY_HDRS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/config.hpp

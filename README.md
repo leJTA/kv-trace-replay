@@ -18,6 +18,7 @@ Trace replay usage :
 Command line options:
   --help                           print this help message
   -f [ --trace-file ] arg          trace file
+  --format arg (=twitter)          trace format: twitter or oracleGeneral
   -d [ --data-file ] arg           data source file
   -h [ --host ] arg (=localhost)   host address
   -p [ --port ] arg (=9000)        host port
@@ -25,7 +26,7 @@ Command line options:
   -i [ --ignore-timing ]           replay trace requests without respecting 
                                    their timestamps
   -N [ --max-requests ] arg (=-1)  maximum number of trace requests to replay 
-                                   (-1 for all requests)
+                                   (-1 to replay all requests)
   -t [ --threads ] arg (=4)        number of sender threads
   -b [ --buffer-size ] arg (=4096) size of the request buffer
   -o [ --output-csv ] arg          export the statistics to the given csv file
@@ -69,6 +70,4 @@ Command line options:
 
 ## Trace format
 
-It supports [Twitter](https://github.com/cacheMon/cache_dataset#twitter-twemcache-request-traces) trace file format.
-
-<!-- [Meta](https://github.com/cacheMon/cache_dataset#meta-key-value-cache-traces). -->
+It supports [Twitter](https://github.com/cacheMon/cache_dataset#twitter-twemcache-request-traces) and [OracleGeneral](https://github.com/cacheMon/cache_dataset#oraclegeneral-format-structure) trace formats.
