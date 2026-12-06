@@ -3,6 +3,9 @@
 
 #include "bounded_queue.hpp"
 
+#include <array>
+#include <cstddef>
+
 namespace KV_trace {
 	enum class Operation {
 		op_get,
@@ -11,12 +14,7 @@ namespace KV_trace {
 		op_unsupported
 	};
 
-	struct Oracle_general_record {
-		uint32_t timestamp;
-		uint32_t obj_size;
-		uint64_t obj_id;
-		int64_t next_access_vtime; // -1 if no next access
-	};
+	using Oracle_general_record = std::array<std::byte, 24>;
 
 	constexpr uint8_t max_key_size = 128;
 

@@ -55,11 +55,21 @@ namespace KV_trace {
 	{
 		Request req;
 
-		req.timestamp = record.timestamp;
+		// Oracle General Format
+		// - uint32_t clock_time;
+		// - uint64_t obj_id;
+		// - uint32_t obj_size;
+		// - int64_t next_access_vtime;  // -1 if no next access
+
+		uint64_t obj_id;
+
+		std::memcpy(&req.timestamp, record.data(), 4);
+		std::memcpy(&obj_id, record.data() + 4, 8);
+		std::to_chars(req.key, req.key + max_key_size, obj_id);
 		req.operation = Operation::op_get;
-		req.value_size = record.obj_size;
+		std::memcpy(&req.value_size, record.data() + 12, 4);
+		// ignore next_access_vtime
 		req.ttl = 0;
-		std::to_chars(req.key, req.key + max_key_size, record.obj_id);
 
 		return req;
 	}

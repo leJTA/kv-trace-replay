@@ -57,7 +57,7 @@ namespace KV_trace {
 		Oracle_general_record record;
 		int count = 0;
 		while (!is.eof() && (_max_count < 0 || count++ < _max_count)) {
-			is.read((char*)&record, sizeof(Oracle_general_record));
+			is.read(reinterpret_cast<char*>(record.data()), record.size());
 			_request_buffer->push(Request::read_oracle_general_record(record));
 		}
 	}
