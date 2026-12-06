@@ -122,7 +122,7 @@ namespace KV_trace {
 			auto begin = std::chrono::steady_clock::now();
 			// console print request
 			if (req.operation == Operation::op_get) {
-				std::println("[{}] GET {}", req.timestamp, req.key);
+				std::println("[{}] GET {} [size = {}]", req.timestamp, req.key, req.value_size);
 			}
 			else if (req.operation == Operation::op_set) {
 				std::println("[{}] SET {} [size = {}, ttl = {}]", req.timestamp, req.key,

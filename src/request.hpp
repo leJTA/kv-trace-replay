@@ -21,7 +21,7 @@ namespace KV_trace {
 	struct Request {
 		uint32_t timestamp;
 		Operation operation;
-		char key[max_key_size];
+		char key[max_key_size] = {0};
 		uint32_t value_size;
 		uint32_t ttl;
 		uint8_t key_size;
