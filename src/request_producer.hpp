@@ -1,5 +1,5 @@
-#ifndef __TRACE_PRODUCER_HPP__
-#define __TRACE_PRODUCER_HPP__
+#ifndef __REQUEST_PRODUCER_HPP__
+#define __REQUEST_PRODUCER_HPP__
 
 #include <fstream>
 #include <string>
@@ -8,9 +8,9 @@
 #include "system_error"
 
 namespace KV_trace {
-	class Trace_producer {
+	class Request_producer {
 	public:
-		explicit Trace_producer(const std::string& trace_file, Trace_format format, int64_t limit);
+		explicit Request_producer(const std::string& trace_file, Trace_format format, int64_t limit);
 		inline void attach_request_buffer(Request_buffer& request_buffer)
 		{
 			_request_buffer = &request_buffer;
@@ -28,4 +28,4 @@ namespace KV_trace {
 	};
 } // namespace KV_trace
 
-#endif // __TRACE_PRODUCER_HPP__
+#endif // __REQUEST_PRODUCER_HPP__

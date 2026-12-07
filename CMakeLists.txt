@@ -36,13 +36,13 @@ set(TRACE_REPLAY_SRCS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_replay.m.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/config.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/request.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_producer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/request_producer.cpp
 )
 set(TRACE_REPLAY_HDRS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/config.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/request.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/bounded_queue.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_producer.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/request_producer.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/sender_pool.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/data_source.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_player.hpp

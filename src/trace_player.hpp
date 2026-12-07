@@ -11,7 +11,7 @@
 #include "request.hpp"
 #include "sender_pool.hpp"
 #include "trace_error.hpp"
-#include "trace_producer.hpp"
+#include "request_producer.hpp"
 
 static constexpr size_t _max_data_size = 256 * 1024; // 256 KB
 
@@ -21,7 +21,7 @@ namespace KV_trace {
 		explicit Trace_player(const Config& config)
 			: _data_file{config.data_file}, _data_source{_max_data_size},
 			  _request_buffer{config.buffer_size},
-			  _trace_producer{config.trace_file, config.trace_format, config.max_requests},
+			  _request_producer{config.trace_file, config.trace_format, config.max_requests},
 			  _sender_pool{config.nthreads, config.host, config.port, config.protocol,
 						   config.ignore_timing},
 			  _output_csv{config.output_csv}, _output_cdf{config.output_cdf}
@@ -35,12 +35,12 @@ namespace KV_trace {
 				return ec;
 			}
 
-			_trace_producer.attach_request_buffer(_request_buffer);
+			_request_producer.attach_request_buffer(_request_buffer);
 			_sender_pool.set_data_source(&_data_source);
 			_sender_pool.attach_request_buffer(&_request_buffer);
 			_sender_pool.start();
 
-			ec = _trace_producer.start();
+			ec = _request_producer.start();
 			if (ec) {
 				_request_buffer.close();
 				return ec;
@@ -88,7 +88,7 @@ namespace KV_trace {
 		std::string _data_file;
 		Data_source _data_source;
 		Request_buffer _request_buffer;
-		Trace_producer _trace_producer;
+		Request_producer _request_producer;
 		Sender_pool _sender_pool;
 		std::string _output_csv;
 		std::string _output_cdf;

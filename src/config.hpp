@@ -4,7 +4,7 @@
 #include <string>
 
 #include "sender_pool.hpp"
-#include "trace_producer.hpp"
+#include "request_producer.hpp"
 
 namespace KV_trace {
 	struct Config {

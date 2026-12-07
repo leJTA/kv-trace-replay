@@ -1,14 +1,14 @@
-#include "trace_producer.hpp"
+#include "request_producer.hpp"
 
 #include "trace_error.hpp"
 
 namespace KV_trace {
-	Trace_producer::Trace_producer(const std::string& trace_file, Trace_format format,
+	Request_producer::Request_producer(const std::string& trace_file, Trace_format format,
 								   int64_t limit)
 		: _trace_file{trace_file}, _format{format}, _request_buffer{nullptr}, _max_count{limit}
 	{}
 
-	std::error_code Trace_producer::start()
+	std::error_code Request_producer::start()
 	{
 		std::ifstream trace{_trace_file};
 		if (!trace.is_open()) {
@@ -31,7 +31,7 @@ namespace KV_trace {
 		return {};
 	}
 
-	void Trace_producer::_produce_from_twitter(std::ifstream& is) const
+	void Request_producer::_produce_from_twitter(std::ifstream& is) const
 	{
 		std::string line;
 		int count = 0;
@@ -40,7 +40,7 @@ namespace KV_trace {
 		}
 	}
 
-	void Trace_producer::_produce_from_oracle_general(std::ifstream& is) const
+	void Request_producer::_produce_from_oracle_general(std::ifstream& is) const
 	{
 		Oracle_general_record record;
 		int count = 0;
