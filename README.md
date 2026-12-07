@@ -2,6 +2,8 @@
 
 A high-performance C++ key-value trace player with request buffering and multi-threaded workload replay.
 
+Prerequisites : `gcc 14`, `cmake`, `librocksdb`, `libboost-program-options`, `libmemcached` (for the client).
+
 Build :
 
 ```shell
