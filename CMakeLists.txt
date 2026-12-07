@@ -45,7 +45,7 @@ set(TRACE_REPLAY_HDRS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/request_producer.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/sender_pool.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/data_source.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_player.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_runner.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/trace_error.hpp
 )
 

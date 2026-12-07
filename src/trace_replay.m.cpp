@@ -1,7 +1,7 @@
 #include <fstream>
 #include <print>
 
-#include "trace_player.hpp"
+#include "trace_runner.hpp"
 
 int main(int argc, char* argv[])
 {
@@ -28,16 +28,16 @@ int main(int argc, char* argv[])
 	std::println("Request Buffer size : {}", config.buffer_size);
 	std::println("-----------------------------------------------------------------");
 
-	KV_trace::Trace_player player{config};
+	KV_trace::Trace_runner runner{config};
 
-	std::error_code ec = player.run();
+	std::error_code ec = runner.run();
 	if (ec) {
 		std::println("{}", ec.message());
 		return EXIT_FAILURE;
 	}
 
 	constexpr double thounsand = 1'000.0;
-	const auto* stats = player.statistics();
+	const auto* stats = runner.statistics();
 	std::println(
 		"requests = {}, time = {} ms, min = {} ms, max = {} ms, avg = {} ms, median = {} ms, "
 		"p90 = {} ms, p95 = {} ms, p99 = {} ms, p99.9 = {} ms",

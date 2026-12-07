@@ -16,9 +16,9 @@
 static constexpr size_t _max_data_size = 256 * 1024; // 256 KB
 
 namespace KV_trace {
-	class Trace_player {
+	class Trace_runner {
 	public:
-		explicit Trace_player(const Config& config)
+		explicit Trace_runner(const Config& config)
 			: _data_file{config.data_file}, _data_source{_max_data_size},
 			  _request_buffer{config.buffer_size},
 			  _request_producer{config.trace_file, config.trace_format, config.max_requests},
