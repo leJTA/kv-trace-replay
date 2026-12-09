@@ -9,9 +9,9 @@
 #include "config.hpp"
 #include "data_source.hpp"
 #include "request.hpp"
+#include "request_producer.hpp"
 #include "sender_pool.hpp"
 #include "trace_error.hpp"
-#include "request_producer.hpp"
 
 static constexpr size_t _max_data_size = 256 * 1024; // 256 KB
 

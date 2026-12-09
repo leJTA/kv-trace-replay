@@ -10,7 +10,8 @@
 namespace KV_trace {
 	class Request_producer {
 	public:
-		explicit Request_producer(const std::string& trace_file, Trace_format format, int64_t limit);
+		explicit Request_producer(const std::string& trace_file, Trace_format format,
+								  int64_t limit);
 		inline void attach_request_buffer(Request_buffer& request_buffer)
 		{
 			_request_buffer = &request_buffer;

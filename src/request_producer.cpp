@@ -4,7 +4,7 @@
 
 namespace KV_trace {
 	Request_producer::Request_producer(const std::string& trace_file, Trace_format format,
-								   int64_t limit)
+									   int64_t limit)
 		: _trace_file{trace_file}, _format{format}, _request_buffer{nullptr}, _max_count{limit}
 	{}
 

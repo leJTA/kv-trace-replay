@@ -3,8 +3,8 @@
 
 #include <string>
 
-#include "sender_pool.hpp"
 #include "request_producer.hpp"
+#include "sender_pool.hpp"
 
 namespace KV_trace {
 	struct Config {
