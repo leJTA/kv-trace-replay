@@ -106,10 +106,10 @@ namespace KV_trace {
 		bool _ignore_timing;
 
 		// Conditional sleep
-		void _try_sleep_for(uint64_t duration)
+		void _try_sleep_until(uint64_t timestamp)
 		{
 			if (!_ignore_timing) {
-				std::this_thread::sleep_until(_start_time + std::chrono::seconds(duration));
+				std::this_thread::sleep_until(_start_time + std::chrono::seconds(timestamp));
 			}
 		}
 
@@ -117,7 +117,7 @@ namespace KV_trace {
 		void _send_console_request(const Request& req)
 		{
 			// wait until the time to send the request arrives
-			_try_sleep_for(req.timestamp);
+			_try_sleep_until(req.timestamp);
 
 			auto begin = std::chrono::steady_clock::now();
 			// console print request
@@ -143,7 +143,7 @@ namespace KV_trace {
 		{
 			thread_local httplib::Client http_client{_host, _port};
 			// wait until the time to send the request arrives
-			_try_sleep_for(req.timestamp);
+			_try_sleep_until(req.timestamp);
 
 			auto begin = std::chrono::steady_clock::now();
 			// send http request
@@ -168,7 +168,7 @@ namespace KV_trace {
 		void _send_tcp_request(const Request& req)
 		{
 			// TODO : tcp client
-			_try_sleep_for(req.timestamp);
+			_try_sleep_until(req.timestamp);
 
 			auto begin = std::chrono::steady_clock::now();
 			// TODO : send request, read response
